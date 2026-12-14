@@ -1,0 +1,812 @@
+@font-face {
+  font-family: OnyxManrope;
+  src: url(latin.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: OnyxManrope;
+  src: url(cyrillic.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0400-052F, U+2116;
+}
+body {
+  background: #0c0c0e;
+  margin: 0;
+}
+#onyx-app svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#onyx-app a.ox-row {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+#onyx-app a.ox-row span {
+  flex: 1;
+}
+#onyx-app #ox-notice {
+  position: absolute;
+  bottom: 94px;
+  left: 14px;
+  right: 14px;
+  padding: 14px 18px;
+  z-index: 10;
+  background: #33333c;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px #0005;
+}
+#onyx-app[aria-busy='true'] .ox-cta {
+  opacity: 0.7;
+}
+#onyx-app {
+  --ox-sprite: url(photography.jpg);
+  --ox-base: #0c0c0e;
+  --ox-card: #1c1c1f;
+  --ox-text: #fafafa;
+  --ox-muted: #b6b6bb;
+  --ox-fire: #1800fd;
+  --ox-corner: 14px;
+  --ox-pad: 17px;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 540px);
+  margin: auto;
+  height: 100dvh;
+  height: var(--tg-viewport-stable-height, 100dvh);
+  display: grid;
+  grid-template-rows: 49px minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--ox-base);
+  color: var(--ox-text);
+  color-scheme: dark;
+  font:
+    500 15px/1.45 OnyxManrope,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+  box-shadow: 0 10px 32px #0002;
+  container-type: inline-size;
+}
+#onyx-app * {
+  box-sizing: border-box;
+}
+#onyx-app [hidden] {
+  display: none !important;
+}
+#onyx-app :is(button, input) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+}
+#onyx-app button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  transition:
+    transform 0.15s,
+    background-color 0.2s;
+  text-align: left;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#onyx-app button:active {
+  transform: scale(0.975);
+}
+#onyx-app :focus-visible {
+  outline: 2px solid #9f9bff;
+  outline-offset: -3px;
+}
+#onyx-app :is(h1, h2, p) {
+  color: inherit;
+  margin: 0;
+  font: inherit;
+}
+#onyx-app h1 {
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.1px;
+}
+#onyx-app h2 {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+#onyx-app strong {
+  font-weight: 800;
+}
+#onyx-app svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.95;
+}
+#onyx-app .ox-bar {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  text-align: center;
+  padding: 0 5px;
+  background: #0a0a0b;
+  font-size: 17px;
+}
+#onyx-app .ox-bar strong {
+  letter-spacing: -0.4px;
+}
+#onyx-app .ox-icon {
+  width: 44px;
+  height: 44px;
+  justify-self: center;
+}
+#onyx-app .ox-icon svg {
+  width: 25px;
+  height: 25px;
+}
+#ox-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  min-width: 0;
+}
+#ox-body::-webkit-scrollbar {
+  display: none;
+}
+#onyx-app .ox-in {
+  animation: oxReveal 0.25s cubic-bezier(0.15, 0.7, 0.25, 1);
+}
+@keyframes oxReveal {
+  from {
+    transform: translateY(9px);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+#onyx-app .ox-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: #171719;
+  pointer-events: none;
+}
+#onyx-app .ox-photo:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(102cqw, 136cqh);
+  aspect-ratio: 4/3;
+  background-image: var(--ox-sprite);
+  background-size: 300% 400%;
+  background-position: var(--ox-x) var(--ox-y);
+  background-repeat: no-repeat;
+}
+#onyx-app .ox-hero {
+  position: relative;
+  height: 62cqw;
+  min-height: 194px;
+  max-height: 246px;
+  isolation: isolate;
+}
+#onyx-app .ox-hero .ox-photo {
+  top: 9px;
+}
+#onyx-app .ox-hero:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #0a0a0b 0%,
+    #09090adc 9%,
+    #09090a00 39%,
+    transparent 69%,
+    var(--ox-base) 100%
+  );
+  pointer-events: none;
+}
+#onyx-app .ox-brandline {
+  position: absolute;
+  z-index: 1;
+  top: 13px;
+  left: var(--ox-pad);
+  right: var(--ox-pad);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+#onyx-app .ox-word {
+  position: relative;
+  width: max-content;
+  margin-left: 2px;
+  letter-spacing: -1px;
+  font:
+    1000 26px/0.97 'Arial Black',
+    Arial,
+    sans-serif;
+  transform: skewX(-17deg) scaleX(1.23);
+  transform-origin: left center;
+  -webkit-text-stroke: 0.9px white;
+}
+#onyx-app .ox-word b {
+  display: inline-block;
+  width: 12px;
+  height: 19px;
+  margin-left: 4px;
+  transform: skewX(-13deg);
+  border-inline: 5px solid var(--ox-fire);
+}
+#onyx-app .ox-word small {
+  display: block;
+  color: white;
+  letter-spacing: 5.5px;
+  font:
+    700 9px/1.1 OnyxManrope,
+    sans-serif;
+  letter-spacing: 5.5px;
+  margin: 5px 0 0 3px;
+  transform: skewX(17deg);
+  -webkit-text-stroke: 0;
+}
+#onyx-app .ox-town {
+  font-size: 14px;
+  gap: 4px;
+  min-height: 44px;
+  margin: -5px 0 0;
+  padding: 0 2px;
+  text-shadow: 0 1px 5px #000;
+}
+#onyx-app .ox-town svg {
+  width: 17px;
+  height: 17px;
+}
+#onyx-app .ox-padded {
+  padding: 16px var(--ox-pad) 21px;
+}
+#onyx-app .ox-home {
+  padding: 0 var(--ox-pad) 16px;
+}
+#onyx-app .ox-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 11px;
+}
+#onyx-app .ox-all {
+  font-size: 14px;
+  gap: 4px;
+  height: 44px;
+  font-weight: 600;
+}
+#onyx-app .ox-all svg {
+  width: 17px;
+  height: 17px;
+}
+#onyx-app .ox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#onyx-app .ox-tile {
+  isolation: isolate;
+  position: relative;
+  min-width: 0;
+  height: clamp(128px, 35cqw, 142px);
+  border-radius: var(--ox-corner);
+  overflow: hidden;
+  align-items: stretch;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 12px;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  background: #19191b;
+}
+#onyx-app .ox-tile .ox-photo {
+  z-index: -2;
+  bottom: 15px;
+  transition: transform 0.35s ease;
+}
+#onyx-app .ox-tile:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 19%, #0707083b 42%, #0b0b0de8 80%, #121214 100%);
+  border: 1px solid #ffffff17;
+  border-radius: inherit;
+}
+#onyx-app .ox-tile strong {
+  font-size: 17px;
+  line-height: 1.16;
+  letter-spacing: -0.45px;
+  text-shadow: 0 1px 8px #0008;
+}
+#onyx-app .ox-tile small {
+  font-size: 12px;
+  color: #d0d0d4;
+}
+#onyx-app .ox-tile.ox-long strong {
+  font-size: 15px;
+}
+#onyx-app .ox-tile.ox-long:after {
+  background: linear-gradient(0deg, #101012 4%, #0c0c0ef2 30%, transparent 94%);
+}
+#onyx-app .ox-list {
+  display: grid;
+  margin-top: 16px;
+}
+#onyx-app .ox-row {
+  width: 100%;
+  min-height: 58px;
+  gap: 12px;
+  border-bottom: 1px solid #ffffff16;
+  font-weight: 650;
+  font-size: 15px;
+  padding: 12px 1px;
+  justify-content: flex-start;
+}
+#onyx-app .ox-row > svg:last-child {
+  margin-left: auto;
+  color: var(--ox-muted);
+  width: 18px;
+}
+#onyx-app .ox-row:last-child {
+  border: 0;
+}
+#onyx-app .ox-row small {
+  display: block;
+  color: var(--ox-muted);
+  font-weight: 500;
+  font-size: 13px;
+  margin-top: 3px;
+}
+#ox-foot {
+  background: linear-gradient(0deg, #0d0d0e, #0d0d0efc);
+  padding: 12px var(--ox-pad) max(16px, env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 15px #0c0c0e95;
+  position: relative;
+  z-index: 1;
+}
+#onyx-app .ox-cta {
+  position: relative;
+  background: var(--ox-fire);
+  color: white;
+  border-radius: var(--ox-corner);
+  height: 54px;
+  width: 100%;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.33px;
+  padding: 0 38px;
+}
+#onyx-app .ox-cta svg {
+  width: 22px;
+  height: 22px;
+  position: absolute;
+  right: 17px;
+  top: 16px;
+}
+#onyx-app .ox-muted {
+  color: var(--ox-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#onyx-app .ox-sub {
+  margin: 6px 0 19px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #c1c1c6;
+}
+#onyx-app .ox-feature {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ox-corner);
+  aspect-ratio: 1.16;
+  margin-bottom: 21px;
+}
+#onyx-app .ox-feature.ox-comparison {
+  aspect-ratio: 1.075;
+  --split: 48%;
+  user-select: none;
+  isolation: isolate;
+}
+#onyx-app .ox-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+#onyx-app .ox-tag {
+  position: absolute;
+  top: 12px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: #0b0b0bd9;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  z-index: 1;
+}
+#onyx-app .ox-handle {
+  position: absolute;
+  left: var(--split);
+  background: white;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-1px);
+  z-index: 2;
+  pointer-events: none;
+}
+#onyx-app .ox-handle span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: white;
+  color: #101011;
+  box-shadow: 0 2px 6px #0004;
+}
+#onyx-app .ox-handle svg {
+  width: 16px;
+  height: 16px;
+  margin: 0 -2px;
+  stroke-width: 2.6;
+}
+#onyx-app input.ox-range {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  appearance: none;
+}
+#onyx-app input.ox-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 44px;
+}
+#onyx-app .ox-comparison:focus-within {
+  box-shadow: 0 0 0 2px var(--ox-fire);
+}
+#onyx-app .ox-steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+}
+#onyx-app .ox-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+}
+#onyx-app .ox-steps svg {
+  color: var(--ox-fire);
+  stroke-width: 2.8;
+  margin-top: 1px;
+}
+#onyx-app .ox-summary {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 12px;
+  background: var(--ox-card);
+  border-radius: var(--ox-corner);
+  padding: 10px;
+  width: 100%;
+  margin: 18px 0 20px;
+  justify-content: flex-start;
+}
+#onyx-app .ox-thumb {
+  display: block;
+  width: 74px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+  flex: none;
+}
+#onyx-app .ox-summary strong {
+  font-size: 16px;
+  line-height: 1.2;
+  display: block;
+  margin-bottom: 4px;
+}
+#onyx-app .ox-summary svg {
+  margin: 0 4px 0 auto;
+  width: 17px;
+}
+#onyx-app .ox-field {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #d6d6d9;
+}
+#onyx-app .ox-field input {
+  width: 100%;
+  height: 46px;
+  color: #fff;
+  outline-offset: 1px;
+  box-shadow: none;
+  padding: 0 13px;
+  background: #1c1c1f;
+  border: 1px solid #39393e;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+}
+#onyx-app .ox-field input::placeholder {
+  color: #98989f;
+}
+#onyx-app .ox-field input:focus {
+  border-color: var(--ox-fire);
+}
+#onyx-app .ox-field input[aria-invalid='true'] {
+  border-color: #ff6b52;
+}
+#onyx-app .ox-attach {
+  position: relative;
+  border: 1px dashed #55555a;
+  border-radius: 11px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 8px 10px;
+  font-size: 14px;
+  gap: 9px;
+  overflow: hidden;
+  color: #dedee2;
+}
+#onyx-app .ox-attach input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+#onyx-app .ox-attach:focus-within {
+  outline: 2px solid var(--ox-fire);
+}
+#onyx-app .ox-attach img {
+  width: 45px;
+  height: 40px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+#onyx-app .ox-alert {
+  color: #ff927e;
+  font-size: 13px;
+  margin-top: 10px;
+}
+#onyx-app .ox-note {
+  margin-top: 16px;
+}
+#ox-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #0009;
+  display: flex;
+  align-items: flex-end;
+}
+#ox-sheet {
+  width: 100%;
+  max-height: 91%;
+  overflow: auto;
+  background: #18181c;
+  border-radius: 24px 24px 0 0;
+  padding: 14px 20px 22px;
+  animation: oxReveal 0.22s ease-out;
+}
+#onyx-app .ox-sheethead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+#onyx-app .ox-sheethead .ox-icon {
+  margin-right: -9px;
+}
+#onyx-app .ox-mini {
+  width: 42px;
+}
+#onyx-app .ox-pick {
+  padding: 8px 0;
+}
+#onyx-app .ox-active {
+  color: #a09bff;
+}
+#onyx-app .ox-center {
+  padding: 55px var(--ox-pad) 20px;
+  text-align: center;
+}
+#onyx-app .ox-center h1 {
+  margin: 19px 0 10px;
+}
+#onyx-app .ox-center p {
+  max-width: 290px;
+  margin: auto;
+}
+#onyx-app .ox-stamp {
+  display: grid;
+  margin: auto;
+  place-items: center;
+  color: #fff;
+  border-radius: 50%;
+  background: var(--ox-fire);
+  width: 66px;
+  height: 66px;
+  animation: oxPop 0.36s ease-out;
+}
+#onyx-app .ox-stamp svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 2.5;
+}
+@keyframes oxPop {
+  from {
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+#onyx-app .ox-receipt {
+  margin: 25px 0 15px;
+  text-align: left;
+  background: var(--ox-card);
+  border-radius: var(--ox-corner);
+  padding: 17px;
+}
+#onyx-app .ox-receipt strong {
+  font-size: 18px;
+  display: block;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+#onyx-app .ox-receipt p {
+  max-width: none;
+  overflow-wrap: anywhere;
+  margin: 4px 0;
+}
+#onyx-app .ox-reference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+  font-size: 13px;
+  color: var(--ox-muted);
+}
+#onyx-app .ox-reference b {
+  color: #a09bff;
+  font-weight: 650;
+}
+#onyx-app .ox-reference .ox-cancelled {
+  color: var(--ox-muted);
+}
+#onyx-app .ox-cancel-link {
+  border-top: 1px solid #ffffff1a;
+  width: 100%;
+  margin: 14px 0 -7px;
+  min-height: 44px;
+  color: #ff938a;
+  font-weight: 650;
+  font-size: 14px;
+}
+#onyx-app .ox-confirm-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0 20px;
+  overflow-wrap: anywhere;
+}
+#onyx-app .ox-confirm-info strong {
+  display: block;
+  font-size: 17px;
+}
+#onyx-app .ox-keep,
+#onyx-app .ox-confirm {
+  width: 100%;
+  min-height: 48px;
+  font-weight: 750;
+  border-radius: var(--ox-corner);
+}
+#onyx-app .ox-keep {
+  margin-top: 19px;
+  background: #303035;
+}
+#onyx-app .ox-confirm {
+  color: #ff938a;
+  margin-top: 6px;
+  background: #ff74641a;
+}
+#onyx-app .ox-stamp.ox-removed {
+  background: #323237;
+}
+#onyx-app .ox-textbtn {
+  font-size: 15px;
+  min-height: 44px;
+  margin: 9px auto 0;
+  color: #a09bff;
+  font-weight: 650;
+}
+@media (hover: hover) {
+  #onyx-app .ox-tile:hover .ox-photo {
+    transform: scale(1.05);
+  }
+  #onyx-app .ox-cta:hover {
+    filter: brightness(1.11);
+  }
+  #onyx-app .ox-row:hover,
+  #onyx-app .ox-all:hover {
+    color: #a09bff;
+  }
+}
+@container (max-width:350px) {
+  #onyx-app .ox-padded,
+  #onyx-app .ox-home {
+    padding-inline: 13px;
+  }
+  #onyx-app .ox-tile {
+    padding: 9px;
+  }
+  #onyx-app .ox-tile strong {
+    font-size: 15px;
+  }
+  #onyx-app .ox-tile.ox-long strong {
+    font-size: 13px;
+  }
+  #onyx-app .ox-grid {
+    gap: 8px;
+  }
+  #onyx-app h1 {
+    font-size: 25px;
+  }
+  #onyx-app .ox-summary .ox-thumb {
+    width: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #onyx-app * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

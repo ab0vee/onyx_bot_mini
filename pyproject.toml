@@ -1,0 +1,25 @@
+[project]
+name = "onyx-bot"
+version = "0.1.0"
+description = "Telegram-бот Onyx Detail для приёма заявок на детейлинг"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.24,<4",
+    "python-dotenv>=1,<2",
+    "aiohttp>=3.12,<4",
+    "Pillow>=11,<14",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bot"]
